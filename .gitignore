@@ -13,9 +13,12 @@ target
 *.log
 logs/
 *.tmp
-.DS_Store
-Thumbs.db
-ehthumbs.db
+.idea/.gitignore
+.idea/misc.xml
+.idea/modules.xml
+.idea/vcs.xml
+fabulous.iml
+
 
 
 ### Eclipse ###
@@ -29,6 +32,7 @@ ehthumbs.db
 bin/
 !**/src/main/**/bin/
 !**/src/test/**/bin/
+
 
 ### NetBeans ###
 /nbproject/private/
