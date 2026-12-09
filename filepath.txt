@@ -1,0 +1,57 @@
+fabulous/
+├── .gitignore
+├── pom.xml
+├── schema.sql
+│
+└── src/
+    ├── main/
+    │   ├── java/
+    │   │   └── com/tracker/budget/   ← Головний базовий пакет проєкту
+    │   │                       │
+    │   │                       ├── config/           ← Java-конфігурація Spring та Hibernate
+    │   │                       │   ├── AppInitializer.java       (заміна web.xml для Tomcat)
+    │   │                       │   ├── PersistenceConfig.java    (підключення БД, HikariCP, EntityManager)
+    │   │                       │   └── WebConfig.java            (Spring MVC, Jackson, AspectJ)
+    │   │                       │
+    │   │                       ├── entity/           ← JPA-сутності (відповідають таблицям у MySQL)
+    │   │                       │   ├── User.java
+    │   │                       │   ├── Category.java
+    │   │                       │   ├── Budget.java
+    │   │                       │   ├── Transaction.java
+    │   │                       │   ├── RecurringPayment.java
+    │   │                       │   └── PaymentFrequency.java (Enum: WEEKLY, MONTHLY)
+    │   │                       │
+    │   │                       ├── repository/       ← Шар роботи з базой даних (DAO / JPA Repositories)
+    │   │                       │   ├── UserRepository.java
+    │   │                       │   ├── CategoryRepository.java
+    │   │                       │   ├── BudgetRepository.java
+    │   │                       │   └── TransactionRepository.java
+    │   │                       │
+    │   │                       ├── service/          ← Бізнес-логіка (перевірка лімітів, підрахунки)
+    │   │                       │   ├── BudgetCalculator.java
+    │   │                       │   ├── BudgetService.java
+    │   │                       │   └── TransactionService.java
+    │   │                       │
+    │   │                       ├── controller/       ← REST API ендпоінти (обробка HTTP-запитів)
+    │   │                       │   ├── CategoryController.java
+    │   │                       │   ├── BudgetController.java
+    │   │                       │   └── TransactionController.java
+    │   │                       │
+    │   │                       ├── dto/              ← Об'єкти передачі даних (Request / Response DTOs)
+    │   │                       │   └── BudgetStatus.java
+    │   │                       │
+    │   │                       ├── exception/        ← Кастомні винятки та глобальна обробка помилок
+    │   │                       │   └── GlobalExceptionHandler.java
+    │   │                       │
+    │   │                       └── aspect/           ← Spring AOP аспекти (логування, вимірювання часу)
+    │   │                           └── LoggingAspect.java
+    │   │
+    │   └── resources/                ← Ресурсні файли та конфігурації
+    │       ├── application.properties (параметри підключення до MySQL 8)
+    │       └── logback.xml            (налаштування логування)
+    │
+    └── test/                         ← Модульні та інтеграційні тести (JUnit 5 + Mockito)
+        └── java/
+            └── com/tracker/budget/
+                                └── service/
+                                    └── BudgetCalculatorTest.java
