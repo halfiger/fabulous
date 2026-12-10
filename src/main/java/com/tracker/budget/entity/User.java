@@ -1,5 +1,9 @@
 package com.tracker.budget.entity;
 
+import jakarta.persistence.*;
+import java.time.Instant;
+import java.util.Objects;
+
 @Entity
 @Table (name = "users")
 public class User {
@@ -54,14 +58,14 @@ public class User {
     }
 
     public Instant getCreatedAt () {
-        return createdAt
-    };
+        return createdAt;
+    }
 
     @Override
     public boolean equals (Object o) {
         if (this == o) return true;
         if (!(o instanceof User other)) return false;
-        return id !=null && Objects.equals(id, other.id)
+        return id !=null && Objects.equals(id, other.id);
     }
 
     @Override

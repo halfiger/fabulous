@@ -40,13 +40,13 @@ public class Category {
 
     @Override
     public boolean equals (Object o) {
-        if (this == 0) return true;
+        if (this == o) return true;
         if ( !(o instanceof Category other)) return false;
         return id != null && Objects.equals (id, other.id);
     }
 
     @Override
     public int hashCode() {
-        return getCkass().hashCode();
+        return getClass().hashCode();
     }
 }
