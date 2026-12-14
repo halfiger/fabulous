@@ -30,8 +30,8 @@ public class TransactionRepository {
     public BigDecimal calculateTotalSpent(Long userId, Long categoryId,
                                           LocalDate startDate, LocalDate endDate) {
         return em.createQuery(
-                        "SELECT COALESCE(SUM(t.amount), 0) FROM Transaction t" +
-                                "WHERE t.user.id = :userId AND t.category.id = :categoryId" +
+                        "SELECT COALESCE(SUM(t.amount), 0) FROM Transaction t " +
+                                "WHERE t.user.id = :userId AND t.category.id = :categoryId " +
                                 "AND t.transactionDate BETWEEN :startDate AND :endDate", BigDecimal.class)
                 .setParameter("userId", userId)
                 .setParameter("categoryId", categoryId)
