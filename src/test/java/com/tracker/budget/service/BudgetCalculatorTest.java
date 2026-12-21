@@ -66,18 +66,18 @@ class BudgetCalculatorTest {
         assertTrue(status.exceeded());
     }
 
-    @Test
-    @DisplayName("4 Порожні витрати null - залишок дорівнює повному ліміту")
-    void calculate_WhenSpentIsNull_ShouldHandleAsZero() {
-        //Arrange
-        BigDecimal limitAmount = new BigDecimal("5000");
+@Test
+@DisplayName("4 Порожні витрати null - залишок дорівнює повному ліміту")
+void calculate_WhenSpentIsNull_ShouldHandleAsZero() {
+    //Arrange
+    BigDecimal limitAmount = new BigDecimal("5000");
 
-        //Act
-        BudgetStatus status = calculator.calculate(limitAmount, null);
+    //Act
+    BudgetStatus status = calculator.calculate(limitAmount, null);
 
-        //Assert
-        assertEquals(0, limitAmount.compareTo(status.remainingAmount()));
-        assertEquals(0, BigDecimal.ZERO.compareTo(status.spentAmount()));
-        assertFalse (status.exceeded());
-    }
+    //Assert
+    assertEquals(0, limitAmount.compareTo(status.remainingAmount()));
+    assertEquals(0, BigDecimal.ZERO.compareTo(status.spentAmount()));
+    assertFalse (status.exceeded());
+}
 }

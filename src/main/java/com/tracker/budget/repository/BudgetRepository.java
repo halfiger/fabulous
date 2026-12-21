@@ -32,7 +32,7 @@ public class BudgetRepository {
         try {
             Budget budget = em.createQuery(
                             "SELECT b FROM Budget b WHERE b.user.id = :userId AND b.category.id = :categoryId " +
-                                    "AND :date BETWEEN b.periodStart AND b.periodEnd()", Budget.class)
+                                    "AND :date BETWEEN b.periodStart AND b.periodEnd", Budget.class)
                     .setParameter("userId", userId)
                     .setParameter("categoryId", categoryId)
                     .setParameter("date", date)
