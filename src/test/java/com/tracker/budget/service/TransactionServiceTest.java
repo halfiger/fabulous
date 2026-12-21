@@ -6,6 +6,8 @@ import com.tracker.budget.dto.TransactionResultDto;
 import com.tracker.budget.entity.Category;
 import com.tracker.budget.entity.Transaction;
 import com.tracker.budget.entity.User;
+import com.tracker.budget.exception.InvalidAmountException;
+import com.tracker.budget.exception.ResourceNotFoundException;
 import com.tracker.budget.repository.BudgetRepository;
 import com.tracker.budget.repository.CategoryRepository;
 import com.tracker.budget.repository.TransactionRepository;
@@ -21,8 +23,7 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.Optional;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
 
@@ -45,7 +46,7 @@ class TransactionServiceTest {
     private TransactionService transactionService;
 
     @Test
-    @DisplayName("1 ")
+    @DisplayName("1 Успішне створення витрати - збергіає запис і повертає DTO")
     void createTransaction_Success_ShouldSaveAndReturnResult() {
         // Arrange (Given)
         Long userId = 1L;
@@ -71,8 +72,25 @@ class TransactionServiceTest {
         verify(transactionRepository, times(1)).save(any(Transaction.class));
     }
 
+    @Test
+    @DisplayName ("2 Помилка - відємна або нульова сума викликає InvalidAmountException")
+    void createTransaction_ZeroOrNegativeAmount_ShouldThrowException() {
+        //Arrange
+        TransactionCreateDto dto = new TransactionCreateDto(1L, 10L, new BigDecimal("-50.00"), LocalDate.now(), "Невалідно");
+    // Act & Assert
+        assertThrows(InvalidAmountException.class, ()-> transactionService.createTransaction(dto));
+        verifyNoInteractions(transactionRepository); // ереконуємося що в БД нічого не писалося
+    }
 
+    @Test
+    @DisplayName("3 Помилка неіснуючий користувач викликає ResourceNotFoundException")
+    void createTransaction_UserNotFound_ShouldThrowException() {
+        //Arrange
+        TransactionCreateDto dto = new TransactionCreateDto(99L, 10L, new BigDecimal("100.0"), LocalDate.now(), "Тест");
+        when(userRepository.findById(99L)).thenReturn(Optional.empty());
 
-
-
+        //Act & Assert
+        assertThrows (ResourceNotFoundException.class, () -> transactionService.createTransaction(dto));
+        verify(transactionRepository, never()).save(any());
+    }
 }
