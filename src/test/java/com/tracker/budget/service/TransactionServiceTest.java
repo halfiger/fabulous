@@ -40,7 +40,6 @@ class TransactionServiceTest {
     private BudgetRepository budgetRepository;
     @Mock
     private BudgetCalculator budgetCalculator;
-    @Mock
 
     @InjectMocks
     private TransactionService transactionService;
