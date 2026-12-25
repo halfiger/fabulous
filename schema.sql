@@ -78,3 +78,4 @@ CREATE INDEX idx_trans_user_date ON transactions (user_id, transaction_date);
 CREATE INDEX idx_trans_cat_date ON transactions (category_id, transaction_date);
 CREATE INDEX idx_budgets_user_period ON budgets (user_id, period_start, period_end);
 CREATE INDEX idx_recurring_user_next ON recurring_payments (user_id, active, next_run_date);
+
